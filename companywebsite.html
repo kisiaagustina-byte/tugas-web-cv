@@ -1,0 +1,305 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agensi Website - Premium Web Artisans</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FDFBF7',
+                            100: '#F7F3E9',
+                            200: '#EFE7D3',
+                            300: '#DFD1AB',
+                            400: '#C5A059', // Classic Old Money Gold
+                            500: '#B38F43',
+                            600: '#917132',
+                            700: '#705423',
+                            800: '#4F3916',
+                            900: '#2F210B',
+                        },
+                        luxury: {
+                            dark: '#111111',
+                            charcoal: '#1C1C1C',
+                            cream: '#FAF8F5',
+                            stone: '#EAE5DB',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom gold text gradients and high-end borders */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
+            border-color: #C5A059;
+        }
+        /* Smooth transitions */
+        .transition-luxurious {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-luxury-cream text-luxury-dark font-sans overflow-x-hidden">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-luxury-cream/90 backdrop-blur-md border-b border-gold-200/40 transition-luxurious">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-24 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex flex-col group focus:outline-none">
+                <span class="font-serif text-2xl lg:text-3xl tracking-[0.2em] uppercase font-semibold text-luxury-dark transition-luxurious group-hover:text-gold-400">
+                    AG&Eacute;NSI
+                </span>
+                <span class="text-[9px] tracking-[0.5em] uppercase text-gold-500 font-medium -mt-1 pl-0.5">
+                    WEBSITE
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-10 text-xs tracking-[0.25em] uppercase font-medium">
+                <a href="#beranda" class="hover:text-gold-400 transition-luxurious relative after:absolute after:bottom-[-8px] after:left-0 after:w-0 after:h-[1px] after:bg-gold-400 hover:after:w-full after:transition-luxurious">Beranda</a>
+                <a href="#tentang-kami" class="hover:text-gold-400 transition-luxurious relative after:absolute after:bottom-[-8px] after:left-0 after:w-0 after:h-[1px] after:bg-gold-400 hover:after:w-full after:transition-luxurious">Tentang Kami</a>
+                <a href="#layanan" class="hover:text-gold-400 transition-luxurious relative after:absolute after:bottom-[-8px] after:left-0 after:w-0 after:h-[1px] after:bg-gold-400 hover:after:w-full after:transition-luxurious">Layanan</a>
+                <a href="#portofolio" class="hover:text-gold-400 transition-luxurious relative after:absolute after:bottom-[-8px] after:left-0 after:w-0 after:h-[1px] after:bg-gold-400 hover:after:w-full after:transition-luxurious">Portofolio</a>
+                <a href="#kontak" class="hover:text-gold-400 transition-luxurious relative after:absolute after:bottom-[-8px] after:left-0 after:w-0 after:h-[1px] after:bg-gold-400 hover:after:w-full after:transition-luxurious">Kontak</a>
+            </nav>
+
+            <!-- Call to Action Button -->
+            <div class="hidden md:block">
+                <a href="#kontak" class="relative inline-flex items-center justify-center px-6 py-3 border border-gold-400 text-xs tracking-[0.2em] uppercase text-gold-600 font-medium overflow-hidden transition-luxurious group hover:text-white">
+                    <span class="absolute inset-0 w-full h-full bg-gold-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0"></span>
+                    <span class="relative z-10">Hubungi Kami</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-toggle" class="md:hidden text-luxury-dark focus:outline-none p-2" aria-label="Toggle Menu">
+                <div class="w-6 h-5 relative flex flex-col justify-between">
+                    <span id="line1" class="w-full h-[1px] bg-luxury-dark transition-luxurious origin-left"></span>
+                    <span id="line2" class="w-full h-[1px] bg-luxury-dark transition-luxurious"></span>
+                    <span id="line3" class="w-full h-[1px] bg-luxury-dark transition-luxurious origin-left"></span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-luxury-cream border-b border-gold-200 shadow-xl transition-luxurious z-40">
+            <div class="px-8 py-10 flex flex-col space-y-6 text-sm tracking-[0.2em] uppercase font-medium">
+                <a href="#beranda" class="mobile-link hover:text-gold-400 transition-luxurious">Beranda</a>
+                <a href="#tentang-kami" class="mobile-link hover:text-gold-400 transition-luxurious">Tentang Kami</a>
+                <a href="#layanan" class="mobile-link hover:text-gold-400 transition-luxurious">Layanan</a>
+                <a href="#portofolio" class="mobile-link hover:text-gold-400 transition-luxurious">Portofolio</a>
+                <a href="#kontak" class="mobile-link hover:text-gold-400 transition-luxurious">Kontak</a>
+                <a href="#kontak" class="mobile-link inline-block text-center py-3 border border-gold-400 text-gold-600 hover:bg-gold-400 hover:text-white transition-luxurious">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-24 overflow-hidden bg-luxury-cream">
+        <!-- Absolute decorative elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(#EAE5DB_1px,transparent_1px)] [background-size:32px_32px] opacity-40"></div>
+        <div class="absolute right-0 bottom-0 w-1/3 h-2/3 bg-gold-100/30 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            <!-- Text Content -->
+            <div class="lg:col-span-7 flex flex-col space-y-8">
+                <div class="inline-flex items-center space-x-3 text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">
+                    <span class="w-8 h-[1px] bg-gold-400"></span>
+                    <span>Digital Artisans & Designers</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light tracking-wide leading-[1.1] text-luxury-dark">
+                    Mahakarya <br>
+                    <span class="italic font-normal text-gold-500 font-serif">Digital</span> yang <br>
+                    Abadi & Mewah.
+                </h1>
+
+                <p class="text-sm md:text-base text-gray-600 max-w-xl font-light leading-relaxed tracking-wide">
+                    Kami merancang dan membangun ekosistem digital premium untuk brand eksklusif. Menggabungkan arsitektur kode modern dengan estetika klasik yang prestisius.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#portofolio" class="px-8 py-4 bg-luxury-charcoal text-white hover:bg-gold-500 text-xs tracking-[0.2em] uppercase font-medium transition-luxurious text-center">
+                        Lihat Portofolio
+                    </a>
+                    <a href="#tentang-kami" class="px-8 py-4 border border-gold-400/60 text-luxury-dark hover:border-gold-500 text-xs tracking-[0.2em] uppercase font-medium transition-luxurious text-center hover:bg-gold-50/50">
+                        Kenali Kami
+                    </a>
+                </div>
+
+                <!-- Small Trust Badges -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-gold-200/50 max-w-md">
+                    <div>
+                        <span class="block font-serif text-3xl text-gold-600 font-light">100%</span>
+                        <span class="text-[9px] tracking-wider uppercase text-gray-500">Kustom Desain</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl text-gold-600 font-light">12+</span>
+                        <span class="text-[9px] tracking-wider uppercase text-gray-500">Negara Klien</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl text-gold-600 font-light">24k</span>
+                        <span class="text-[9px] tracking-wider uppercase text-gray-500">Jam Pengerjaan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Composition -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <!-- Outer Border box -->
+                <div class="absolute -inset-4 border border-gold-300/30 pointer-events-none translate-x-4 translate-y-4"></div>
+                
+                <!-- Main Portrait Artwork -->
+                <div class="relative w-full aspect-[4/5] max-w-md bg-luxury-stone overflow-hidden group shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" 
+                        alt="Classic Luxurious Interior" 
+                        class="w-full h-full object-cover transition-luxurious duration-1000 scale-105 group-hover:scale-110"
+                        onerror="this.src='https://placehold.co/800x1000/F4F0E6/A1824A?text=Luxury+Architecture'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/50 via-transparent to-transparent opacity-60"></div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm p-5 border-l-4 border-gold-400">
+                        <p class="font-serif text-lg italic text-luxury-dark">"Kualitas sejati bertahan melampaui waktu."</p>
+                        <p class="text-[9px] uppercase tracking-widest text-gold-600 mt-1 font-semibold">Agensi Website Legacy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG KAMI SECTION -->
+    <section id="tentang-kami" class="py-24 lg:py-32 bg-white border-t border-gold-200/40 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Image Collage (Editorial Style) -->
+                <div class="lg:col-span-6 grid grid-cols-12 gap-4 relative">
+                    <div class="col-span-8 overflow-hidden aspect-[3/4] bg-luxury-stone shadow-lg">
+                        <img 
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" 
+                            alt="Luxury Workspace" 
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-luxurious duration-700"
+                            onerror="this.src='https://placehold.co/600x800/FAF8F5/B38F43?text=Corporate+Elegance'"
+                        />
+                    </div>
+                    <div class="col-span-4 self-end -mb-8 -ml-12 relative z-10 overflow-hidden aspect-square bg-luxury-stone shadow-2xl border-4 border-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=400" 
+                            alt="Luxury Meeting Room" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/400x400/FAF8F5/B38F43?text=Meeting'"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right Editorial Text -->
+                <div class="lg:col-span-6 flex flex-col space-y-6 lg:pl-6">
+                    <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Warisan & Filosofi</span>
+                    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-luxury-dark leading-tight">
+                        Kami Tidak Hanya Membuat Website, <br>
+                        <span class="italic font-serif text-gold-500">Kami Menenun Warisan Digital.</span>
+                    </h2>
+                    
+                    <p class="text-gray-600 font-light leading-relaxed text-sm md:text-base">
+                        Didirikan atas kecintaan terhadap presisi desain dan keunggulan teknologi, Agensi Website mendedikasikan diri untuk melayani institusi, korporasi, serta personal brand bernilai tinggi yang memahami pentingnya citra digital yang megah.
+                    </p>
+                    
+                    <p class="text-gray-600 font-light leading-relaxed text-sm">
+                        Kami percaya bahwa setiap piksel, setiap baris kode, dan setiap detik transisi memiliki nilai artistik tersendiri. Layaknya karya seni berharga tinggi, situs web Anda dirancang khusus untuk memancarkan aura prestise, kestabilan, dan otoritas tak tergoyahkan.
+                    </p>
+
+                    <!-- Quote Block -->
+                    <div class="border-l-2 border-gold-400 pl-6 py-2 my-4">
+                        <span class="block font-serif text-xl italic text-luxury-dark">"Simplicity is the ultimate sophistication."</span>
+                        <span class="text-[10px] tracking-widest uppercase text-gray-400">- Leonardo da Vinci</span>
+                    </div>
+
+                    <!-- Signature / Sign-off -->
+                    <div class="flex items-center space-x-4 pt-4">
+                        <div class="flex flex-col">
+                            <span class="font-serif text-lg font-bold tracking-widest text-luxury-dark">Agensi Website Board</span>
+                            <span class="text-[10px] uppercase tracking-wider text-gold-500">Kolektif Web Artisans Nusantara</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN SECTION -->
+    <section id="layanan" class="py-24 lg:py-32 bg-luxury-cream border-t border-gold-200/40 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <!-- Section Title Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 flex flex-col items-center space-y-4">
+                <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-semibold">Spesialisasi Butik Kami</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-light text-luxury-dark">Layanan Kelas Atas</h2>
+                <div class="w-16 h-[1px] bg-gold-400 mt-2"></div>
+                <p class="text-gray-500 font-light text-sm tracking-wide">
+                    Kami menawarkan keahlian khusus yang disesuaikan dengan kebutuhan presisi brand bernilai tinggi.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card 1 -->
+                <div class="bg-white border border-gold-200/50 p-10 flex flex-col justify-between min-h-[400px] transition-luxurious hover:-translate-y-2 hover:border-gold-400/80 hover:shadow-xl group">
+                    <div>
+                        <div class="w-12 h-12 flex items-center justify-center border border-gold-300 rounded-full text-gold-500 mb-8 group-hover:bg-gold-400 group-hover:text-white transition-luxurious">
+                            <i class="fa-solid fa-compass-drafting text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-luxury-dark mb-4 tracking-wide group-hover:text-gold-600 transition-luxurious">Custom UI/UX Design</h3>
+                        <p class="text-gray-500 font-light text-xs leading-relaxed tracking-wide">
+                            Desain tata letak yang dirancang secara eksklusif dari nol, memastikan identitas brand Anda diilustrasikan dengan keanggunan dan keunikan tanpa tanding.
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-gold-100 flex items-center justify-between text-[11px] tracking-widest uppercase font-semibold text-luxury-dark group-hover:text-gold-500 transition-luxurious">
+                        <span>Detail Layanan</span>
+                        <i class="fa-solid fa-arrow-right-long transition-luxurious group-hover:translate-x-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white border border-gold-200/50 p-10 flex flex-col justify-between min-h-[400px] transition-luxurious hover:-translate-y-2 hover:border-gold-400/80 hover:shadow-xl group">
+                    <div>
+                        <div class="w-12 h-12 flex items-center justify-center border border-gold-300 rounded-full text-gold-500 mb-8 group-hover:bg-gold-400 group-hover:text-white transition-luxurious">
+                            <i class="fa-solid fa-crown text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-luxury-dark mb-4 tracking-wide group-hover:text-gold-600 transition-luxurious">Signature Corporate Site</h3>
+                        <p class="text-gray-500 font-light text-xs leading-relaxed tracking-wide">
+                            Website profil perusahaan tingkat tinggi yang memancarkan stabilitas keuangan, komitmen etis, dan warisan prestisius di hadapan para pemangku kepentingan.
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-gold-100 flex items-center justify-between text-[11px] tracking-widest uppercase font-semibold text-luxury-dark group-hover:text-gold-500 transition-luxurious">
+                        <span>Detail Layanan</span>
+                        <i class="fa-solid fa-arr

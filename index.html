@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Kisia Martha Agustina Damanik</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --cream: #faf7f2;
+            --warm-white: #ffffff;
+            --ink: #1a1614;
+            --muted: #6b5f58;
+            --accent: #b5622a;
+            --accent-light: #f0e0d2;
+            --rule: #d9cfc6;
+            --sidebar-bg: #1a1614;
+            --sidebar-text: #e8e0d8;
+            --sidebar-muted: #9e9089;
+            --sidebar-accent: #c97840;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        /* Download Button */
+        .download-container {
+            text-align: center;
+            padding: 28px 0 12px;
+        }
+        .download-btn {
+            background: var(--ink);
+            color: var(--cream);
+            padding: 13px 34px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88em;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .download-btn:hover {
+            background: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* CV Layout */
+        .cv-container {
+            max-width: 960px;
+            margin: 0 auto 40px;
+            background: var(--warm-white);
+            display: flex;
+            box-shadow: 0 8px 48px rgba(26,22,20,0.13);
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 32%;
+            background: var(--sidebar-bg);
+            padding: 48px 28px 48px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            color: var(--sidebar-text);
+        }
+
+        .profile-pic-container {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .profile-pic-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+        .profile-pic-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border: 1.5px solid var(--sidebar-accent);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2e2825;
+            display: block;
+        }
+        .profile-initials {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2e2825 0%, #3d3330 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4em;
+            font-weight: 300;
+            color: var(--sidebar-accent);
+            letter-spacing: 2px;
+        }
+
+        .sidebar-section h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72em;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--sidebar-accent);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(201,120,64,0.25);
+        }
+
+        .kontak p {
+            font-size: 0.86em;
+            color: var(--sidebar-muted);
+            margin-bottom: 11px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+        .kontak i {
+            color: var(--sidebar-accent);
+            font-size: 0.9em;
+            margin-top: 2px;
+            flex-shrink: 0;
+            width: 16px;
+        }
+        .kontak a {
+            color: var(--sidebar-muted);
+            text-decoration: none;
+            word-break: break-all;
+            transition: color 0.2s;
+        }
+        .kontak a:hover { color: var(--sidebar-accent); }
+        .kontak .placeholder {
+            font-style: italic;
+            opacity: 0.45;
+        }
+
+        .skill-category {
+            font-size: 0.75em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--sidebar-muted);
+            margin-bottom: 8px;
+            margin-top: 4px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .skill-tag {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--sidebar-text);
+            font-size: 0.82em;
+            padding: 4px 11px;
+            border-radius: 2px;
+        }
+
+        .lang-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .lang-name {
+            font-size: 0.9em;
+            color: var(--sidebar-text);
+        }
+        .lang-level {
+            font-size: 0.75em;
+            color: var(--sidebar-accent);
+            letter-spacing: 0.5px;
+        }
+        .lang-bar {
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+        .lang-bar-fill {
+            height: 100%;
+            background: var(--sidebar-accent);
+            border-radius: 2px;
+        }
+
+        .qr-section {
+            text-align: center;
+        }
+        #qrcode {
+            display: inline-block;
+            padding: 6px;
+            background: #fff;
+            border-radius: 2px;
+        }
+        .qr-section p {
+            font-size: 0.78em;
+            color: var(--sidebar-muted);
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main-content {
+            width: 68%;
+            padding: 48px 42px 48px 42px;
+            background: var(--warm-white);
+        }
+
+        .header {
+            margin-bottom: 38px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--rule);
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        .header-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.9em;
+            font-weight: 300;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+        .header-title {
+            font-size: 0.88em;
+            color: var(--accent);
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section {
+            margin-bottom: 36px;
+        }
+        .section-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72em;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title i {
+            font-size: 1em;
+        }
+
+        .profil-text {
+            font-size: 0.93em;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 26px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 3.5px;
+            top: 18px;
+            width: 1px;
+            bottom: -10px;
+            background: var(--rule);
+        }
+        .timeline-item:last-child::after { display: none; }
+
+        .item-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .item-sub {
+            font-size: 0.85em;
+            color: var(--muted);
+            margin-top: 3px;
+            font-style: italic;
+        }
+        .item-period {
+            display: inline-block;
+            font-size: 0.75em;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 2px 9px;
+            border-radius: 2px;
+            margin-top: 5px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .item-desc {
+            margin-top: 10px;
+            padding-left: 0;
+        }
+        .item-desc li {
+            font-size: 0.88em;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 4px;
+            list-style: none;
+            padding-left: 14px;
+            position: relative;
+        }
+        .item-desc li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--rule);
+        }
+
+        /* Pencapaian */
+        .achieve-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+        .achieve-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--accent-light);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent);
+            font-size: 0.85em;
+        }
+        .achieve-text strong {
+            display: block;
+            font-size: 0.93em;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .achieve-text span {
+            font-size: 0.83em;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content-image {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 2px;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 16px; right: 32px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .modal-close-btn:hover { opacity: 1; }
+
+        /* Fade in */
+        .fade-in {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print */
+        @media print {
+            .download-container, .modal-overlay { display: none !important; }
+            body { background: #fff; }
+            .cv-container { box-shadow: none; margin: 0; }
+            .fade-in { opacity: 1 !important; transform: none !important; }
+            .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .cv-container { flex-direction: column; }
+            .sidebar, .main-content { width: 100%; }
+            .sidebar { padding: 32px 24px; }
+            .main-content { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="download-container">
+    <button onclick="window.print()" class="download-btn">
+        <i class="fas fa-file-pdf"></i>&nbsp; Download sebagai PDF
+    </button>
+</div>
+
+<div class="cv-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="profile-pic-container">
+            <div class="profile-pic-wrapper">
+                <div class="profile-initials">KM</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section fade-in">
+            <h3>Kontak</h3>
+            <div class="kontak">
+                <p><i class="fas fa-envelope"></i> <span class="placeholder">email@contoh.com</span></p>
+                <p><i class="fas fa-phone"></i> <span class="placeholder">+62 xxx-xxxx-xxxx</span></p>
+                <p><i class="fas fa-map-marker-alt"></i> <span class="placeholder">Kota, Provinsi</span></p>
+                <p><i class="fab fa-linkedin"></i> <span class="placeholder">linkedin.com/in/kisia</span></p>
+            </div>
+        </div>
+
+        <div class="sidebar-section fade-in">
+            <h3>Keterampilan</h3>
+            <p class="skill-category">Administrasi & Bisnis</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Microsoft Excel</span>
+                <span class="skill-tag">Microsoft Word</span>
+                <span class="skill-tag">Administrasi</span>
+                <span class="skill-tag">Pembukuan Dasar</span>
+            </div>
+            <p class="skill-category">Pelayanan & Operasional</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Kasir / POS</span>
+                <span class="skill-tag">Pelayanan Pelanggan</span>
+                <span class="skill-tag">Manajemen Kas</span>
+                <span class="skill-tag">Kerja Tim</span>
+            </div>
+            <p class="skill-category">Soft Skills</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Komunikasi</span>
+                <span class="skill-tag">Teliti & Detail</span>
+                <span class="skill-tag">Inisiatif</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section fade-in">
+            <h3>Bahasa</h3>
+            <div class="lang-item">
+                <span class="lang-name">Bahasa Indonesia</span>
+                <span class="lang-level">Fasih</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+            <div class="lang-item">
+                <span class="lang-name">Bahasa Inggris</span>
+                <span class="lang-level">Cukup Mahir</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width:65%"></div></div>
+        </div>
+
+        <div class="sidebar-section qr-section fade-in">
+            <h3>Verifikasi Online</h3>
+            <div id="qrcode"></div>
+            <p>Pindai untuk melihat versi CV online.</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="header fade-in">
+            <div class="header-name">Kisia Martha<br>Agustina Damanik</div>
+            <div class="header-title">Business Administration · Customer Service</div>
+        </header>
+
+        <section class="section fade-in">
+            <div class="section-title"><i class="fas fa-user"></i> Profil Profesional</div>
+            <p class="profil-text">
+                Mahasiswa aktif semester 4 dengan latar belakang pendidikan Bisnis Manajemen dan pengalaman langsung di bidang pelayanan pelanggan sebagai kasir. Terbiasa bekerja dengan teliti, cepat, dan ramah dalam lingkungan yang dinamis. Memiliki minat kuat di bidang administrasi, operasional bisnis, dan pengembangan diri, serta berkomitmen untuk terus belajar dan memberikan kontribusi nyata bagi perusahaan.
+            </p>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-title"><i class="fas fa-briefcase"></i> Pengalaman Kerja</div>
+            <div class="timeline-item">
+                <div class="item-title">Kasir</div>
+                <div class="item-sub">— &nbsp;[Nama Tempat Kerja]</div>
+                <div class="item-period">[Bulan Tahun] – [Bulan Tahun]</div>
+                <ul class="item-desc">
+                    <li>Melayani transaksi pembayaran pelanggan secara cepat, tepat, dan ramah.</li>
+                    <li>Mengelola dan mencocokkan laporan kas harian dengan akurat.</li>
+                    <li>Menjaga kebersihan dan kerapian area kasir untuk kenyamanan pelanggan.</li>
+                    <li>Menangani keluhan pelanggan dengan solusi yang tepat dan profesional.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Pendidikan</div>
+            <div class="timeline-item">
+                <div class="item-title">Perguruan Tinggi — [Nama Kampus]</div>
+                <div class="item-sub">Program Studi [Nama Prodi]</div>
+                <div class="item-period">Semester 4 · [Tahun Masuk] – Sekarang</div>
+            </div>
+            <div class="timeline-item">
+                <div class="item-title">SMK — [Nama Sekolah]</div>
+                <div class="item-sub">Jurusan Bisnis Manajemen</div>
+                <div class="item-period">Lulus [Tahun]</div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-title"><i class="fas fa-star"></i> Aktivitas & Pencapaian</div>
+            <div class="achieve-item">
+                <div class="achieve-icon"><i class="fas fa-users"></i></div>
+                <div class="achieve-text">
+                    <strong>Anggota Aktif Organisasi Kampus</strong>
+                    <span>Berpartisipasi dalam kegiatan organisasi atau UKM kampus, melatih kemampuan kepemimpinan dan kerja tim.</span>
+                </div>
+            </div>
+            <div class="achieve-item">
+                <div class="achieve-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="achieve-text">
+                    <strong>Peserta Pelatihan / Workshop</strong>
+                    <span>Mengikuti pelatihan atau workshop di bidang bisnis, administrasi, atau pengembangan diri.</span>
+                </div>
+            </div>
+            <div class="achieve-item">
+                <div class="achieve-icon"><i class="fas fa-award"></i></div>
+                <div class="achieve-text">
+                    <strong>Prestasi Akademik</strong>
+                    <span>Mempertahankan performa akademik yang baik selama masa studi.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Modal -->
+<div id="image-preview-modal" class="modal-overlay">
+    <span class="modal-close-btn">&times;</span>
+    <img class="modal-content-image" id="modal-image" src="" alt="Preview">
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
